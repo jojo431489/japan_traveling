@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>九州阿蘇單車之旅 - 完整行程規劃</title>
+    <style>
+        :root {
+            --primary-color: #2d5016;
+            --secondary-color: #4a7c23;
+            --accent-color: #7cb342;
+            --volcano-color: #d84315;
+            --onsen-color: #1565c0;
+            --light-bg: #f5f7f0;
+            --card-bg: #ffffff;
+            --border-color: #e0e4d8;
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 80 Q25 60 50 70 T100 60 L100 100 L0 100Z' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+            background-size: cover;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        header .trip-info {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        header .trip-info span {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-header.volcano {
+            background: linear-gradient(135deg, var(--volcano-color) 0%, #ff5722 100%);
+        }
+
+        .card-header.onsen {
+            background: linear-gradient(135deg, var(--onsen-color) 0%, #1e88e5 100%);
+        }
+
+        .card-header.day {
+            background: linear-gradient(135deg, #37474f 0%, #546e7a 100%);
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        /* Icon styles */
+        .icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .icon-lg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .icon-sm {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8faf5;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #fafcf7;
+        }
+
+        /* Day cards */
+        .day-card {
+            border-left: 4px solid var(--accent-color);
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .day-card.cycling {
+            border-left-color: var(--volcano-color);
+        }
+
+        .day-card.onsen {
+            border-left-color: var(--onsen-color);
+        }
+
+        .day-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .timeline-item.highlight::before {
+            background: var(--volcano-color);
+            box-shadow: 0 0 0 2px var(--volcano-color);
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 3px;
+        }
+
+        .timeline-content {
+            color: var(--text-secondary);
+        }
+
+        /* Route box */
+        .route-box {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ffd54f;
+        }
+
+        .route-box h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .route-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .route-stat {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .route-stat .value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--volcano-color);
+        }
+
+        .route-stat .label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Alert boxes */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .alert-warning {
+            background-color: #fff3e0;
+            border: 1px solid #ffcc80;
+            color: #e65100;
+        }
+
+        .alert-info {
+            background-color: #e3f2fd;
+            border: 1px solid #90caf9;
+            color: #1565c0;
+        }
+
+        .alert-success {
+            background-color: #e8f5e9;
+            border: 1px solid #a5d6a7;
+            color: #2e7d32;
+        }
+
+        .alert-danger {
+            background-color: #ffebee;
+            border: 1px solid #ef9a9a;
+            color: #c62828;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .checklist li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Budget table */
+        .budget-table {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .budget-total {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        /* Map placeholder */
+        .map-container {
+            background: #e8eae3;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre;
+            line-height: 1.4;
+            overflow-x: auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            header .trip-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .card-body {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .route-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            header {
+                border-radius: 0;
+            }
+            .card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                <line x1="9" y1="9" x2="9.01" y2="9"/>
+                <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            九州阿蘇單車之旅
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5.5 17a3.5 3.5 0 1 0 0-7h-1A5 5 0 0 1 14 6.5V7a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1"/>
+                <path d="M12 22v-8"/>
+                <path d="M9 19l3-3 3 3"/>
+            </svg>
+        </h1>
+        <p class="subtitle">租車 4+2 完整行程規劃</p>
+        <div class="trip-info">
+            <span>📅 2026/05/28 - 06/01</span>
+            <span>🗓️ 5天4夜</span>
+            <span>🚴 騎乘3天</span>
+            <span>♨️ 溫泉2晚</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><a href="#overview">行程總覽</a></li>
+                <li><a href="#preparation">出發準備</a></li>
+                <li><a href="#day1">Day 1</a></li>
+                <li><a href="#day2">Day 2</a></li>
+                <li><a href="#day3">Day 3</a></li>
+                <li><a href="#day4">Day 4</a></li>
+                <li><a href="#day5">Day 5</a></li>
+                <li><a href="#routes">騎乘路線</a></li>
+                <li><a href="#accommodation">住宿推薦</a></li>
+                <li><a href="#budget">費用預算</a></li>
+                <li><a href="#checklist">行前清單</a></li>
+                <li><a href="#emergency">緊急資訊</a></li>
+            </ul>
+        </nav>
+
+        <!-- 行程總覽 -->
+        <section class="card" id="overview">
+            <div class="card-header">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <h2>行程總覽</h2>
+            </div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>內容</th>
+                    </tr>
+                    <tr>
+                        <td>日期</td>
+                        <td>2026/05/28（四）- 06/01（一）</td>
+                    </tr>
+                    <tr>
+                        <td>天數</td>
+                        <td>5天4夜</td>
+                    </tr>
+                    <tr>
+                        <td>目的地</td>
+                        <td>日本九州・熊本・阿蘇</td>
+                    </tr>
+                    <tr>
+                        <td>騎車天數</td>
+                        <td>3天（約 150-180 km）</td>
+                    </tr>
+                    <tr>
+                        <td>總爬升</td>
+                        <td>約 2,500 - 3,000m</td>
+                    </tr>
+                    <tr>
+                        <td>交通方式</td>
+                        <td>租車自駕 + 帶單車</td>
+                    </tr>
+                    <tr>
+                        <td>人數</td>
+                        <td>2人</td>
+                    </tr>
+                </table>
+
+                <div class="map-container">
+┌─────────────────────────────────────────────────────────────┐
+│                                                             │
+│    Day 1: 熊本機場 ═══🚗═══► 阿蘇                           │
+│                              │                              │
+│    Day 2:               🚴 阿蘇環山 (65-75km)               │
+│                              │                              │
+│    Day 3:    阿蘇 ═══🚴═══► 黑川溫泉 (55-65km)              │
+│                              │                              │
+│    Day 4:  黑川溫泉 ═══🚗═══► 熊本市區                       │
+│                              │                              │
+│    Day 5: 熊本市區 ═══🚗═══► 熊本機場                        │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+                </div>
+
+                <div class="alert alert-success">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <div>
+                        <strong>方案特色</strong><br>
+                        租車 4+2 彈性最高，想騎哪就開到哪，騎完還能泡溫泉！
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 出發準備 -->
+        <section class="card" id="preparation">
+            <div class="card-header">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <h2>出發前準備</h2>
+            </div>
+            <div class="card-body">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    機票預訂
+                </h3>
+                <table>
+                    <tr>
+                        <th>方向</th>
+                        <th>建議航班</th>
+                        <th>說明</th>
+                    </tr>
+                    <tr>
+                        <td>去程</td>
+                        <td>08:00 - 11:30</td>
+                        <td>早班機，抵達有時間取車</td>
+                    </tr>
+                    <tr>
+                        <td>回程</td>
+                        <td>18:00 - 20:00</td>
+                        <td>晚班機，多一點遊玩時間</td>
+                    </tr>
+                </table>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px; display: flex; align-items: center; gap: 8px;">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="18.5" cy="17.5" r="3.5"/>
+                        <circle cx="5.5" cy="17.5" r="3.5"/>
+                        <circle cx="15" cy="5" r="1"/>
+                        <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                    </svg>
+                    單車託運
+                </h3>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>說明</th>
+                    </tr>
+                    <tr>
+                        <td>打包方式</td>
+                        <td>攜車箱（保護較好）</td>
+                    </tr>
+                    <tr>
+                        <td>託運費用</td>
+                        <td>約 NT$2,000-4,000 /單程</td>
+                    </tr>
+                    <tr>
+                        <td>預約時間</td>
+                        <td>出發前 3-7 天通知航空公司</td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-warning">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div>
+                        <strong>單車打包步驟</strong><br>
+                        1. 拆踏板 → 2. 拆前輪 → 3. 轉正把手 → 4. 洩胎壓 → 5. 保護變速器 → 6. 拆碼錶燈具 → 7. 束帶固定
+                    </div>
+                </div>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px; display: flex; align-items: center; gap: 8px;">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="3" width="15" height="13"/>
+                        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                    租車準備
+                </h3>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>說明</th>
+                    </tr>
+                    <tr>
+                        <td>必備證件</td>
+                        <td>台灣駕照 + <strong>日文譯本</strong>（監理站申請）</td>
+                    </tr>
+                    <tr>
+                        <td>租車公司</td>
+                        <td>Toyota / Times / Nippon Rent-A-Car</td>
+                    </tr>
+                    <tr>
+                        <td>建議車型</td>
+                        <td>休旅車（RAV4、X-Trail）才放得下單車</td>
+                    </tr>
+                    <tr>
+                        <td>取還車地點</td>
+                        <td>熊本機場</td>
+                    </tr>
+                    <tr>
+                        <td>費用</td>
+                        <td>約 ¥7,000-10,000/天</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Day 1 -->
+        <section class="card" id="day1">
+            <div class="card-header day">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                    <path d="M15 2l5 5-5 5"/>
+                </svg>
+                <h2>Day 1（5/28 四）：抵達・移動</h2>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">06:00</div>
+                        <div class="timeline-content">桃園機場集合・單車託運 check-in</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-content">起飛 ✈️</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">11:30</div>
+                        <div class="timeline-content">抵達熊本機場・領行李與單車</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">12:30</div>
+                        <div class="timeline-content">租車取車（機場內租車櫃檯）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-content">組裝單車（機場停車場）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">13:30</div>
+                        <div class="timeline-content">午餐</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">14:30</div>
+                        <div class="timeline-content">🚗 開車前往阿蘇（約 1 小時）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-content">抵達阿蘇・Check-in</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">16:30</div>
+                        <div class="timeline-content">🚴 輕鬆騎・探路（約 20km）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-content">晚餐：いまきん食堂（赤牛丼）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">20:00</div>
+                        <div class="timeline-content">休息・整備明日裝備</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <div>
+                        <strong>住宿：阿蘇地區</strong><br>
+                        Aso Base Backpackers 或 阿蘇内牧温泉 蘇山郷
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day 2 -->
+        <section class="card" id="day2">
+            <div class="card-header volcano">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18.5" cy="17.5" r="3.5"/>
+                    <circle cx="5.5" cy="17.5" r="3.5"/>
+                    <circle cx="15" cy="5" r="1"/>
+                    <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                </svg>
+                <h2>Day 2（5/29 五）：🚴 阿蘇環山經典路線</h2>
+            </div>
+            <div class="card-body">
+                <div class="route-box">
+                    <h4>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                        </svg>
+                        路線資訊
+                    </h4>
+                    <p>阿蘇站 → 米塚 → 草千里 → 中岳火山口 → 大觀峰 → 阿蘇站</p>
+                    <div class="route-stats">
+                        <div class="route-stat">
+                            <div class="value">65-75</div>
+                            <div class="label">公里 km</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">1,400</div>
+                            <div class="label">爬升 m</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">5-6</div>
+                            <div class="label">小時</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">⭐⭐⭐⭐</div>
+                            <div class="label">難度</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">06:00</div>
+                        <div class="timeline-content">起床・早餐</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">07:00</div>
+                        <div class="timeline-content">🚴 出發騎車（趁早避開中午熱）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-content">🚴 米塚（經典拍照點）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">09:30</div>
+                        <div class="timeline-content">🚴 草千里（絕景！大休息）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">10:30</div>
+                        <div class="timeline-content">🚴 中岳火山口（看火山）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">11:30</div>
+                        <div class="timeline-content">🚴 往大觀峰（爬坡路段）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">12:30</div>
+                        <div class="timeline-content">🚴 大觀峰（午餐、俯瞰阿蘇）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">14:00</div>
+                        <div class="timeline-content">🚴 下滑回阿蘇</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:00</div>
+                        <div class="timeline-content">騎車結束</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-content">🚗 開車前往內牧溫泉（約 15 分鐘）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">16:00</div>
+                        <div class="timeline-content">♨️ Check-in・泡湯消除疲勞</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-content">晚餐：溫泉旅館會席料理</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <div>
+                        <strong>住宿：阿蘇内牧温泉</strong><br>
+                        蘇山郷（露天溫泉、單車可寄放）
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day 3 -->
+        <section class="card" id="day3">
+            <div class="card-header volcano">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18.5" cy="17.5" r="3.5"/>
+                    <circle cx="5.5" cy="17.5" r="3.5"/>
+                    <circle cx="15" cy="5" r="1"/>
+                    <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                </svg>
+                <h2>Day 3（5/30 六）：🚴 やまなみハイウェイ</h2>
+            </div>
+            <div class="card-body">
+                <div class="route-box">
+                    <h4>
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                        </svg>
+                        路線資訊
+                    </h4>
+                    <p>阿蘇（大觀峰）→ やまなみハイウェイ → 瀬の本高原 → 黑川溫泉</p>
+                    <div class="route-stats">
+                        <div class="route-stat">
+                            <div class="value">55-65</div>
+                            <div class="label">公里 km</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">1,100</div>
+                            <div class="label">爬升 m</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">4-5</div>
+                            <div class="label">小時</div>
+                        </div>
+                        <div class="route-stat">
+                            <div class="value">⭐⭐⭐⭐</div>
+                            <div class="label">難度</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">06:30</div>
+                        <div class="timeline-content">起床・早餐</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">07:30</div>
+                        <div class="timeline-content">🚗 開車到起點（車停大觀峰停車場）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-content">🚴 開始騎車</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">10:00</div>
+                        <div class="timeline-content">🚴 瀬の本高原（休息補給）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">11:30</div>
+                        <div class="timeline-content">🚴 抵達黑川溫泉</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">12:00</div>
+                        <div class="timeline-content">午餐：黑川溫泉街</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-content">🚕 搭計程車回取車點</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">14:30</div>
+                        <div class="timeline-content">🚗 開車載單車到黑川溫泉</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:00</div>
+                        <div class="timeline-content">Check-in</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-content">♨️ 溫泉巡禮（入湯手形 3湯 ¥1,300）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-content">晚餐：旅館會席料理</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <div>
+                        <strong>住宿：黑川溫泉</strong><br>
+                        御客屋 / 山河 / やまびこ旅館（私人露天風呂）
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day 4 -->
+        <section class="card" id="day4">
+            <div class="card-header onsen">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>
+                    <path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"/>
+                    <path d="M19 11h2m-1 -1v2"/>
+                </svg>
+                <h2>Day 4（5/31 日）：休息・觀光</h2>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">08:30</div>
+                        <div class="timeline-content">睡到自然醒・悠閒早餐</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">10:00</div>
+                        <div class="timeline-content">退房</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">10:30</div>
+                        <div class="timeline-content">黑川溫泉街散策・買伴手禮</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">12:00</div>
+                        <div class="timeline-content">午餐：どらどら（地雞料理）</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-content">🚗 開車往熊本市區（約 2 小時）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:00</div>
+                        <div class="timeline-content">🏯 熊本城（日本三大名城）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">17:00</div>
+                        <div class="timeline-content">🐻 熊本熊廣場（部長表演）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">18:30</div>
+                        <div class="timeline-content">Check-in 熊本市區飯店</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">19:30</div>
+                        <div class="timeline-content">晚餐：黑亭拉麵 或 馬肉料理</div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <div>
+                        <strong>住宿：熊本市區</strong><br>
+                        Dormy Inn 熊本（有大浴場、附宵夜拉麵）
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day 5 -->
+        <section class="card" id="day5">
+            <div class="card-header day">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L15 22l-4-9-9-4z"/>
+                </svg>
+                <h2>Day 5（6/1 一）：回程</h2>
+            </div>
+            <div class="card-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">08:00</div>
+                        <div class="timeline-content">起床・早餐</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">09:00</div>
+                        <div class="timeline-content">退房</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">09:30</div>
+                        <div class="timeline-content">🛍️ 最後觀光購物（上通、下通商店街）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">11:30</div>
+                        <div class="timeline-content">午餐：熊本美食</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">13:00</div>
+                        <div class="timeline-content">🚗 開車回機場（約 50 分鐘）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">14:00</div>
+                        <div class="timeline-content">還車・拆車打包（預留充足時間）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">15:30</div>
+                        <div class="timeline-content">機場 Check-in</div>
+                    </div>
+                    <div class="timeline-item highlight">
+                        <div class="timeline-time">18:00</div>
+                        <div class="timeline-content">✈️ 起飛</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-time">20:00</div>
+                        <div class="timeline-content">抵達桃園 🇹🇼</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 騎乘路線 -->
+        <section class="card" id="routes">
+            <div class="card-header volcano">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                <h2>騎乘路線詳情</h2>
+            </div>
+            <div class="card-body">
+                <div class="map-container">
+                        ┌────────────────────────────────────────┐
+                        │                                        │
+                        │              大觀峰 ★                   │
+                        │                ↑                       │
+                        │           外輪山道路                     │
+                        │                ↑                       │
+                        │     草千里 ★ ←── 中岳 ★ ──→ 火山口      │
+                        │        ↑                               │
+                        │      米塚 ★ ← 經典拍照點                 │
+                        │        ↑                               │
+                        │      阿蘇站 ★ ← 起點/終點                │
+                        │                                        │
+                        └────────────────────────────────────────┘
+                </div>
+
+                <h3 style="color: var(--volcano-color); margin: 20px 0 15px;">路線 1：阿蘇環山經典（Day 2）</h3>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>內容</th>
+                    </tr>
+                    <tr>
+                        <td>距離</td>
+                        <td>約 65-75 km</td>
+                    </tr>
+                    <tr>
+                        <td>爬升</td>
+                        <td>約 1,400m</td>
+                    </tr>
+                    <tr>
+                        <td>難度</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>景點</td>
+                        <td>米塚、草千里、阿蘇火山口、大觀峰</td>
+                    </tr>
+                    <tr>
+                        <td>補給點</td>
+                        <td>道の駅阿蘇、草千里、大觀峰</td>
+                    </tr>
+                </table>
+
+                <h3 style="color: var(--volcano-color); margin: 20px 0 15px;">路線 2：やまなみハイウェイ（Day 3）</h3>
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>內容</th>
+                    </tr>
+                    <tr>
+                        <td>距離</td>
+                        <td>約 55-65 km</td>
+                    </tr>
+                    <tr>
+                        <td>爬升</td>
+                        <td>約 1,100m</td>
+                    </tr>
+                    <tr>
+                        <td>難度</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>景點</td>
+                        <td>大觀峰、九重連山、長者原、瀬の本高原</td>
+                    </tr>
+                    <tr>
+                        <td>終點</td>
+                        <td>黑川溫泉（騎完泡湯！）</td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-warning" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div>
+                        <strong>騎乘注意事項</strong><br>
+                        • 阿蘇山是活火山，出發前確認警戒等級<br>
+                        • 山上商店少，帶足水和食物<br>
+                        • 高原紫外線強，注意防曬<br>
+                        • 下坡速度快，注意安全
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 住宿推薦 -->
+        <section class="card" id="accommodation">
+            <div class="card-header onsen">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <h2>住宿推薦（單車友善）</h2>
+            </div>
+            <div class="card-body">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">Day 1：阿蘇地區</h3>
+                <table>
+                    <tr>
+                        <th>旅館</th>
+                        <th>特色</th>
+                        <th>價格/晚</th>
+                    </tr>
+                    <tr>
+                        <td>Aso Base Backpackers</td>
+                        <td>室內停車、維修工具、背包客棧</td>
+                        <td>¥4,000-6,000</td>
+                    </tr>
+                    <tr>
+                        <td>阿蘇坊中溫泉 夢の湯</td>
+                        <td>溫泉旅館、可放單車進房</td>
+                        <td>¥10,000-15,000</td>
+                    </tr>
+                </table>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">Day 2：阿蘇内牧溫泉</h3>
+                <table>
+                    <tr>
+                        <th>旅館</th>
+                        <th>特色</th>
+                        <th>價格/晚</th>
+                    </tr>
+                    <tr>
+                        <td>蘇山郷</td>
+                        <td>露天溫泉、單車可寄放、會席料理</td>
+                        <td>¥15,000-20,000</td>
+                    </tr>
+                    <tr>
+                        <td>阿蘇プラザホテル</td>
+                        <td>大浴場、CP值高</td>
+                        <td>¥10,000-15,000</td>
+                    </tr>
+                </table>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">Day 3：黑川溫泉</h3>
+                <table>
+                    <tr>
+                        <th>旅館</th>
+                        <th>特色</th>
+                        <th>價格/晚</th>
+                    </tr>
+                    <tr>
+                        <td>御客屋</td>
+                        <td>300年歷史、露天風呂</td>
+                        <td>¥20,000-30,000</td>
+                    </tr>
+                    <tr>
+                        <td>山河</td>
+                        <td>私人露天風呂、高級</td>
+                        <td>¥25,000-35,000</td>
+                    </tr>
+                    <tr>
+                        <td>やまびこ旅館</td>
+                        <td>CP值高、可放單車</td>
+                        <td>¥15,000-20,000</td>
+                    </tr>
+                </table>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">Day 4：熊本市區</h3>
+                <table>
+                    <tr>
+                        <th>飯店</th>
+                        <th>特色</th>
+                        <th>價格/晚</th>
+                    </tr>
+                    <tr>
+                        <td>Dormy Inn 熊本</td>
+                        <td>大浴場、附宵夜拉麵</td>
+                        <td>¥10,000-15,000</td>
+                    </tr>
+                    <tr>
+                        <td>三井花園飯店</td>
+                        <td>新、乾淨、交通方便</td>
+                        <td>¥12,000-18,000</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- 費用預算 -->
+        <section class="card" id="budget">
+            <div class="card-header">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h2>費用預算（2人合計）</h2>
+            </div>
+            <div class="card-body">
+                <div class="budget-table">
+                    <table>
+                        <tr>
+                            <th>項目</th>
+                            <th>日幣</th>
+                            <th>台幣</th>
+                        </tr>
+                        <tr>
+                            <td>✈️ 機票（2人）</td>
+                            <td>-</td>
+                            <td>20,000-30,000</td>
+                        </tr>
+                        <tr>
+                            <td>🚴 單車託運（來回x2）</td>
+                            <td>-</td>
+                            <td>8,000-16,000</td>
+                        </tr>
+                        <tr>
+                            <td>🚗 租車（4天）</td>
+                            <td>¥32,000-40,000</td>
+                            <td>7,000-9,000</td>
+                        </tr>
+                        <tr>
+                            <td>⛽ 油費</td>
+                            <td>¥5,000-7,000</td>
+                            <td>1,100-1,500</td>
+                        </tr>
+                        <tr>
+                            <td>🛣️ 過路費（ETC）</td>
+                            <td>¥3,000-5,000</td>
+                            <td>650-1,100</td>
+                        </tr>
+                        <tr>
+                            <td>🏨 住宿（4晚）</td>
+                            <td>¥77,000-125,000</td>
+                            <td>17,000-27,500</td>
+                        </tr>
+                        <tr>
+                            <td>🍜 餐飲</td>
+                            <td>¥30,000-50,000</td>
+                            <td>6,600-11,000</td>
+                        </tr>
+                        <tr>
+                            <td>🎫 雜費（入場、溫泉等）</td>
+                            <td>¥5,000-10,000</td>
+                            <td>1,100-2,200</td>
+                        </tr>
+                    </table>
+
+                    <div class="budget-total">
+                        <div>💰 總計預算</div>
+                        <div style="margin-top: 10px;">
+                            <span style="font-size: 1rem; color: var(--text-secondary);">最低</span>
+                            <span style="margin: 0 10px;">NT$ 61,000</span>
+                            <span style="font-size: 1rem; color: var(--text-secondary);">～</span>
+                            <span style="margin: 0 10px;">NT$ 98,000</span>
+                            <span style="font-size: 1rem; color: var(--text-secondary);">舒適</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行前清單 -->
+        <section class="card" id="checklist">
+            <div class="card-header">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                <h2>行前準備清單</h2>
+            </div>
+            <div class="card-body">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">📄 證件文件</h3>
+                <ul class="checklist">
+                    <li>護照（效期6個月以上）</li>
+                    <li>台灣駕照</li>
+                    <li>駕照日文譯本（監理站申請）</li>
+                    <li>旅遊保險</li>
+                    <li>機票訂位確認</li>
+                    <li>租車預約確認</li>
+                    <li>住宿預約確認</li>
+                </ul>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">🚴 單車裝備</h3>
+                <ul class="checklist">
+                    <li>攜車箱/攜車袋</li>
+                    <li>車衣 x3</li>
+                    <li>車褲 x3</li>
+                    <li>風衣/雨衣</li>
+                    <li>安全帽</li>
+                    <li>手套</li>
+                    <li>袖套/腿套</li>
+                    <li>風鏡（備用鏡片）</li>
+                    <li>卡鞋</li>
+                    <li>碼錶</li>
+                    <li>前燈/尾燈</li>
+                    <li>內胎 x2</li>
+                    <li>挖胎棒</li>
+                    <li>CO2 充氣瓶</li>
+                    <li>多功能工具</li>
+                    <li>能量膠/能量棒</li>
+                </ul>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">👕 一般物品</h3>
+                <ul class="checklist">
+                    <li>便服（2-3套）</li>
+                    <li>拖鞋</li>
+                    <li>泳褲（泡湯用）</li>
+                    <li>毛巾</li>
+                    <li>盥洗用品</li>
+                    <li>防曬乳</li>
+                    <li>常備藥品</li>
+                </ul>
+
+                <h3 style="color: var(--primary-color); margin: 25px 0 15px;">📱 電子產品</h3>
+                <ul class="checklist">
+                    <li>手機</li>
+                    <li>充電器</li>
+                    <li>行動電源</li>
+                    <li>相機</li>
+                    <li>日本網卡/WiFi 機</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 緊急資訊 -->
+        <section class="card" id="emergency">
+            <div class="card-header" style="background: linear-gradient(135deg, #c62828 0%, #e53935 100%);">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <h2>緊急聯絡資訊</h2>
+            </div>
+            <div class="card-body">
+                <table>
+                    <tr>
+                        <th>項目</th>
+                        <th>電話</th>
+                    </tr>
+                    <tr>
+                        <td>🚔 日本報警</td>
+                        <td><strong>110</strong></td>
+                    </tr>
+                    <tr>
+                        <td>🚑 日本救護/消防</td>
+                        <td><strong>119</strong></td>
+                    </tr>
+                    <tr>
+                        <td>🇹🇼 台灣駐日代表處（東京）</td>
+                        <td>03-6833-0333</td>
+                    </tr>
+                    <tr>
+                        <td>🇹🇼 台灣駐日代表處（福岡）</td>
+                        <td>092-734-2810</td>
+                    </tr>
+                    <tr>
+                        <td>🚗 租車公司道路救援</td>
+                        <td>（租車時會提供）</td>
+                    </tr>
+                </table>
+
+                <div class="alert alert-danger" style="margin-top: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div>
+                        <strong>火山警戒注意</strong><br>
+                        阿蘇山是活火山，出發前請確認火山警戒等級。<br>
+                        查詢網站：日本氣象廳（www.jma.go.jp）<br>
+                        警戒等級 2 以上時，火山口周邊禁止進入。
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" style="margin-top: 15px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                    <div>
+                        <strong>天氣注意</strong><br>
+                        5月底至6月初可能進入梅雨季，請備好雨衣並準備備案行程。<br>
+                        天氣查詢：weather.yahoo.co.jp
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2">
+                    <circle cx="18.5" cy="17.5" r="3.5"/>
+                    <circle cx="5.5" cy="17.5" r="3.5"/>
+                    <circle cx="15" cy="5" r="1"/>
+                    <path d="M12 17.5V14l-3-3 4-3 2 3h2"/>
+                </svg>
+                九州阿蘇單車之旅 - 完整行程規劃
+            </p>
+            <p style="margin-top: 8px;">2026/05/28 - 06/01 ｜ 5天4夜 ｜ 騎乘約 150-180km</p>
+        </footer>
+    </div>
+</body>
+</html>
